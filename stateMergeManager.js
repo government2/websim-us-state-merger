@@ -1,9 +1,10 @@
 export class StateMergeManager {
-  constructor(rootEl) {
+  constructor(rootEl, options = {}) {
     this.rootEl = rootEl;
     this.tiles = Array.from(
       rootEl.querySelectorAll(".state-tile")
     );
+    this.onMerge = options.onMerge || null;
     this.selected = [];
     this.groups = [];
     this.mergeButton = document.getElementById("merge-button");
@@ -81,6 +82,10 @@ export class StateMergeManager {
       }
       tile.dataset.selected = "false";
     });
+
+    if (this.onMerge) {
+      this.onMerge(a, b, name, groupId);
+    }
 
     this.selected = [];
     this._updateSelectionLabel();

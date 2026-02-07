@@ -1,6 +1,6 @@
 import { StateMergeManager } from "./stateMergeManager.js";
 import * as d3 from "d3";
-import { feature } from "topojson-client";
+import { feature, merge } from "topojson-client";
 import us from "us-atlas/states-10m.json";
 
 const FIPS_TO_ABBR = {
@@ -71,14 +71,28 @@ function renderUSMap() {
     .attr("viewBox", `0 0 ${width} ${height}`)
     .attr("preserveAspectRatio", "xMidYMid meet");
 
-  const projection = d3.geoAlbersUsa().translate([width / 2, height / 2]).scale(Math.min(width, height) * 1.25);
+  const projection = d3.geoAlbersUsa()
+    .translate([width / 2, height / 2])
+    .scale(Math.min(width, height) * 1.25);
   const path = d3.geoPath().projection(projection);
 
   const states = feature(us, us.objects.states).features;
 
-  const g = svg.append("g").attr("id", "states");
+  // Map from state abbreviation to its SVG path element
+  const statePathByAbbr = new Map();
+  // Map from state abbreviation to its underlying TopoJSON geometry
+  const topoGeomByAbbr = new Map();
+  us.objects.states.geometries.forEach((geom) => {
+    const abbr = FIPS_TO_ABBR[geom.id];
+    if (abbr) {
+      topoGeomByAbbr.set(abbr, geom);
+    }
+  });
 
-  g.selectAll("path")
+  const g = svg.append("g").attr("id", "states");
+  const mergedLayer = svg.append("g").attr("id", "merged-states");
+
+  const selection = g.selectAll("path")
     .data(states)
     .enter()
     .append("path")
@@ -88,11 +102,56 @@ function renderUSMap() {
     .filter((d) => !FIPS_TO_ABBR[d.id])
     .remove();
 
-  return g.node();
+  selection.each(function (d) {
+    const abbr = FIPS_TO_ABBR[d.id];
+    if (abbr) {
+      statePathByAbbr.set(abbr, this);
+    }
+  });
+
+  return {
+    rootNode: g.node(),
+    svg,
+    path,
+    statePathByAbbr,
+    topoGeomByAbbr,
+    mergedLayer
+  };
 }
 
 window.addEventListener("DOMContentLoaded", () => {
-  const statesGroup = renderUSMap();
-  if (!statesGroup) return;
-  new StateMergeManager(statesGroup);
+  const mapContext = renderUSMap();
+  if (!mapContext) return;
+
+  const { rootNode, svg, path, statePathByAbbr, topoGeomByAbbr, mergedLayer } = mapContext;
+
+  const manager = new StateMergeManager(rootNode, {
+    onMerge: (a, b, name, groupId) => {
+      const geomA = topoGeomByAbbr.get(a);
+      const geomB = topoGeomByAbbr.get(b);
+      if (!geomA || !geomB) return;
+
+      const mergedGeometry = merge(us, [geomA, geomB]);
+
+      // Remove the original state shapes so their shared border disappears
+      const pathA = statePathByAbbr.get(a);
+      const pathB = statePathByAbbr.get(b);
+      if (pathA) {
+        d3.select(pathA).remove();
+        statePathByAbbr.delete(a);
+      }
+      if (pathB) {
+        d3.select(pathB).remove();
+        statePathByAbbr.delete(b);
+      }
+
+      // Draw the new merged state shape
+      mergedLayer
+        .append("path")
+        .attr("class", "state-tile")
+        .attr("data-state", name)
+        .attr("data-group", groupId)
+        .attr("d", path(mergedGeometry));
+    }
+  });
 });
