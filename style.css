@@ -1,0 +1,157 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #e9e4d4;
+  color: #2b2b2b;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+  max-width: 480px;
+  max-height: 900px;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  gap: 8px;
+}
+
+#map-container {
+  flex: 1;
+  border-radius: 12px;
+  background: #f4f2ea;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#us-map {
+  width: 100%;
+  height: 100%;
+}
+
+.state-tile rect {
+  fill: #ffffff;
+  stroke: #c1b8a1;
+  stroke-width: 0.7;
+  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease;
+}
+
+.state-tile text {
+  pointer-events: none;
+  fill: #333333;
+}
+
+.state-tile[data-selected="true"] rect {
+  fill: #2f7f7f;
+  stroke: #1e5353;
+  stroke-width: 1.2;
+}
+
+.state-tile[data-group] rect {
+  fill: #f0c86b;
+  stroke: #c99c3b;
+}
+
+.state-tile[data-group][data-selected="true"] rect {
+  fill: #e09b3b;
+  stroke: #a26b17;
+}
+
+/* Bottom controls */
+#controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#selection-info {
+  flex: 1;
+  min-height: 32px;
+  font-size: 13px;
+  color: #555;
+  display: flex;
+  align-items: center;
+}
+
+#merge-button {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #2f7f7f;
+  color: #ffffff;
+  min-width: 120px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  opacity: 0.5;
+  transition: opacity 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+#merge-button:not(:disabled) {
+  opacity: 1;
+}
+
+#merge-button:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+#merge-button:disabled {
+  cursor: default;
+}
+
+/* Merged list */
+#merged-list {
+  min-height: 42px;
+  max-height: 64px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  background: #f4f2ea;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.03);
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.merged-chip {
+  flex-shrink: 0;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 11px;
+  background: #ffffff;
+  border: 1px solid #ddcfaa;
+  display: inline-flex;
+  flex-direction: column;
+  max-width: 160px;
+}
+
+.merged-chip-title {
+  font-weight: 600;
+  margin-bottom: 1px;
+}
+
+.merged-chip-states {
+  font-size: 10px;
+  color: #666;
+  white-space: nowrap;
+}

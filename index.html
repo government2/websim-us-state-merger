@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>US State Merger</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+  {
+    "imports": { }
+  }
+  </script>
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div id="map-container">
+      <!-- Simple US tile grid map -->
+      <svg id="us-map" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="180" fill="#f4f2ea" />
+        <!-- State tiles (tile grid, not geographic) -->
+        <g id="states" font-family="system-ui, sans-serif" font-size="6" text-anchor="middle">
+          <!-- row 1 -->
+          <g class="state-tile" data-state="WA" transform="translate(10,10)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">WA</text>
+          </g>
+          <g class="state-tile" data-state="MT" transform="translate(34,10)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">MT</text>
+          </g>
+          <g class="state-tile" data-state="ND" transform="translate(58,10)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">ND</text>
+          </g>
+          <g class="state-tile" data-state="MN" transform="translate(82,10)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">MN</text>
+          </g>
+          <g class="state-tile" data-state="WI" transform="translate(106,10)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">WI</text>
+          </g>
+          <g class="state-tile" data-state="MI" transform="translate(130,10)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">MI</text>
+          </g>
+          <g class="state-tile" data-state="VT" transform="translate(202,10)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">VT</text>
+          </g>
+          <g class="state-tile" data-state="NH" transform="translate(226,10)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">NH</text>
+          </g>
+          <g class="state-tile" data-state="ME" transform="translate(250,10)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">ME</text>
+          </g>
+
+          <!-- row 2 -->
+          <g class="state-tile" data-state="OR" transform="translate(10,30)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">OR</text>
+          </g>
+          <g class="state-tile" data-state="ID" transform="translate(34,30)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">ID</text>
+          </g>
+          <g class="state-tile" data-state="SD" transform="translate(58,30)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">SD</text>
+          </g>
+          <g class="state-tile" data-state="IA" transform="translate(82,30)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">IA</text>
+          </g>
+          <g class="state-tile" data-state="IL" transform="translate(106,30)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">IL</text>
+          </g>
+          <g class="state-tile" data-state="IN" transform="translate(130,30)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">IN</text>
+          </g>
+          <g class="state-tile" data-state="OH" transform="translate(154,30)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">OH</text>
+          </g>
+          <g class="state-tile" data-state="NY" transform="translate(178,30)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">NY</text>
+          </g>
+          <g class="state-tile" data-state="MA" transform="translate(202,30)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">MA</text>
+          </g>
+          <g class="state-tile" data-state="RI" transform="translate(226,30)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">RI</text>
+          </g>
+          <g class="state-tile" data-state="CT" transform="translate(250,30)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">CT</text>
+          </g>
+
+          <!-- row 3 -->
+          <g class="state-tile" data-state="CA" transform="translate(10,50)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">CA</text>
+          </g>
+          <g class="state-tile" data-state="NV" transform="translate(34,50)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">NV</text>
+          </g>
+          <g class="state-tile" data-state="WY" transform="translate(58,50)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">WY</text>
+          </g>
+          <g class="state-tile" data-state="NE" transform="translate(82,50)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">NE</text>
+          </g>
+          <g class="state-tile" data-state="MO" transform="translate(106,50)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">MO</text>
+          </g>
+          <g class="state-tile" data-state="KY" transform="translate(130,50)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">KY</text>
+          </g>
+          <g class="state-tile" data-state="WV" transform="translate(154,50)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">WV</text>
+          </g>
+          <g class="state-tile" data-state="PA" transform="translate(178,50)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">PA</text>
+          </g>
+          <g class="state-tile" data-state="NJ" transform="translate(202,50)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">NJ</text>
+          </g>
+          <g class="state-tile" data-state="DE" transform="translate(226,50)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">DE</text>
+          </g>
+          <g class="state-tile" data-state="MD" transform="translate(250,50)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">MD</text>
+          </g>
+
+          <!-- row 4 -->
+          <g class="state-tile" data-state="AZ" transform="translate(34,70)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">AZ</text>
+          </g>
+          <g class="state-tile" data-state="UT" transform="translate(58,70)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">UT</text>
+          </g>
+          <g class="state-tile" data-state="CO" transform="translate(82,70)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">CO</text>
+          </g>
+          <g class="state-tile" data-state="KS" transform="translate(106,70)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">KS</text>
+          </g>
+          <g class="state-tile" data-state="AR" transform="translate(130,70)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">AR</text>
+          </g>
+          <g class="state-tile" data-state="TN" transform="translate(154,70)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">TN</text>
+          </g>
+          <g class="state-tile" data-state="NC" transform="translate(178,70)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">NC</text>
+          </g>
+          <g class="state-tile" data-state="VA" transform="translate(202,70)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">VA</text>
+          </g>
+
+          <!-- row 5 -->
+          <g class="state-tile" data-state="NM" transform="translate(34,90)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">NM</text>
+          </g>
+          <g class="state-tile" data-state="OK" transform="translate(82,90)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">OK</text>
+          </g>
+          <g class="state-tile" data-state="LA" transform="translate(106,90)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">LA</text>
+          </g>
+          <g class="state-tile" data-state="MS" transform="translate(130,90)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">MS</text>
+          </g>
+          <g class="state-tile" data-state="AL" transform="translate(154,90)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">AL</text>
+          </g>
+          <g class="state-tile" data-state="GA" transform="translate(178,90)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">GA</text>
+          </g>
+          <g class="state-tile" data-state="SC" transform="translate(202,90)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">SC</text>
+          </g>
+
+          <!-- row 6 -->
+          <g class="state-tile" data-state="TX" transform="translate(82,110)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">TX</text>
+          </g>
+          <g class="state-tile" data-state="FL" transform="translate(202,110)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">FL</text>
+          </g>
+
+          <!-- Alaska & Hawaii -->
+          <g class="state-tile" data-state="AK" transform="translate(10,130)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">AK</text>
+          </g>
+          <g class="state-tile" data-state="HI" transform="translate(34,130)">
+            <rect width="20" height="16" rx="2" ry="2" />
+            <text x="10" y="11">HI</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div id="controls">
+      <div id="selection-info">
+        <span id="selection-label"></span>
+      </div>
+      <button id="merge-button" disabled>Create new state</button>
+    </div>
+
+    <div id="merged-list"></div>
+  </div>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
